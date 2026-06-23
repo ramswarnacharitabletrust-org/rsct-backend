@@ -3,10 +3,15 @@ const nodemailer = require('nodemailer');
 let transporter = null;
 function getTransporter() {
   if (!transporter && process.env.EMAIL_USER) {
+    const port = parseInt(process.env.EMAIL_PORT) || 465;
     transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST,
-      port: parseInt(process.env.EMAIL_PORT) || 587,
+      host: process.env.EMAIL_HOST || 'smtp.gmail.com',
+      port: port,
+      secure: port === 465, // true for 465, false for 587
       auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+      connectionTimeout: 20000,
+      greetingTimeout: 20000,
+      socketTimeout: 20000,
     });
   }
   return transporter;
