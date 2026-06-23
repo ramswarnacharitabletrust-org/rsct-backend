@@ -29,9 +29,9 @@ mongoose.connection.once('open', async () => {
     }
     if ((await Event.countDocuments()) === 0) {
       await Event.insertMany([
-        { title: 'Free Medical Camp', date: '20 Jun 2026', time: '9:00 AM', location: 'City Hall Ground', description: 'Free checkups & medicines.', icon: '🏥', category: 'Medical', organizer: 'Dr. Anil Sharma', capacity: 300, streaming: true },
-        { title: 'Tree Plantation Drive', date: '25 Jun 2026', time: '7:00 AM', location: 'Riverside Park', description: 'Planting 1000 trees.', icon: '🌳', category: 'Environment', organizer: 'Green Team', capacity: 200 },
-        { title: 'Food Distribution', date: '1 Jul 2026', time: '11:00 AM', location: 'Sector 5', description: 'Meals to 500+ families.', icon: '🍱', category: 'Food', organizer: 'Seva Team', capacity: 150 },
+        { title: 'Free Medical Camp', date: '20 Jun 2026', time: '9:00 AM', location: 'City Hall Ground', desc: 'Free checkups & medicines.', icon: '🏥', category: 'Medical', organizer: 'Dr. Anil Sharma', capacity: 300, streaming: true },
+        { title: 'Tree Plantation Drive', date: '25 Jun 2026', time: '7:00 AM', location: 'Riverside Park', desc: 'Planting 1000 trees.', icon: '🌳', category: 'Environment', organizer: 'Green Team', capacity: 200 },
+        { title: 'Food Distribution', date: '1 Jul 2026', time: '11:00 AM', location: 'Sector 5', desc: 'Meals to 500+ families.', icon: '🍱', category: 'Food', organizer: 'Seva Team', capacity: 150 },
       ]);
       console.log('✅ Sample events seeded');
     }
@@ -48,6 +48,7 @@ mongoose.connection.once('open', async () => {
 });
 
 const app = express();
+app.set('trust proxy', 1); // behind Render proxy
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: process.env.FRONTEND_URL || '*' } });
 
